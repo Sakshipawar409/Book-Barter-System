@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Books - Book Barter</title>
+  <link rel="stylesheet" href="transactions.css">
+  <style>
+    .book-card {
+      background: #fff;
+      padding: 10px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      text-align: center;
+      transition: 0.3s;
+    }
+    .book-card:hover {
+      transform: scale(1.03);
+    }
+    .book-img {
+      width: 100px;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 5px;
+      margin-bottom: 10px;
+    }
+
+    /* ✅ Active filter button styling */
+    .filter-btn.active {
+      background-color: #1e1e2f;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <img src="logo image.jpg" alt="Book Barter Logo" class="logo-img" style="width:40px; vertical-align:middle;">
+    <span style="margin-left:8px;">Book Barter</span>
+    <nav>
+      <ul>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="mybook.html" class="active">My Books</a></li>
+        <li><a href="transactions.html">Records</a></li>
+        <li><a href="message.html">Chat</a></li>
+        <li><a href="profile.html">Profile</a></li>
+        <li id="logoutBtn">Logout</li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="container">
+    <header class="header">
+      <div>
+        <h1>My Book Records...</h1>
+        <p>Analyzing your data or records.</p>
+      </div>
+    </header>
+
+    <!-- Stats Cards -->
+    <section class="stats">
+      <div class="card">
+        <span>Total Books</span>
+        <h2 id="totalBooks">0</h2>
+      </div>
+      <div class="card">
+        <span>Available</span>
+        <h2 id="availableBooks">0</h2>
+      </div>
+      <div class="card">
+        <span>Currently Lent</span>
+        <h2 id="lentBooks">0</h2>
+      </div>
+    </section>
+
+    <!-- Search and Filters -->
+    <section class="search-filters">
+      <input type="text" id="searchInput" placeholder="Search your books...">
+      <div class="filters">
+        <button class="filter-btn active" data-filter="all">All Books</button>
+        <button class="filter-btn" data-filter="available">Available</button>
+        <button class="filter-btn" data-filter="lent">Currently Lent</button>
+      </div>
+    </section>
+
+    <!-- Books Grid -->
+    <section class="book-grid" id="bookGrid">
+      <!-- Book cards will be added dynamically -->
+    </section>
+  </main>
+
+  <script>
+    // ✅ Load books from localStorage
+    let books = JSON.parse(localStorage.getItem("myBooks")) || [];
+
+    const totalBooksEl = document.getElementById("totalBooks");
+    const availableBooksEl = document.getElementById("availableBooks");
+    const lentBooksEl = document.getElementById("lentBooks");
+    const bookGrid = document.getElementById("bookGrid");
+
+    // ✅ Render books function
+    function renderBooks(filter = "all", search = "") {
+      let filteredBooks = books;
+
+      if (filter === "available") {
+        filteredBooks = books.filter(b => b.availability === "Available for borrowing");
+      } else if (filter === "lent") {
+        filteredBooks = books.filter(b => b.availability !== "Available for borrowing");
+      }
+
+      if (search.trim() !== "") {
+        filteredBooks = filteredBooks.filter(b =>
+          b.title.toLowerCase().includes(search.toLowerCase())
+        );
+      }
+
+      if (filteredBooks.length === 0) {
+        bookGrid.innerHTML = `<p style="text-align:center; color:gray;">No books found.</p>`;
+        return;
+      }
+
+      bookGrid.innerHTML = filteredBooks.map(book => `
+        <div class="book-card">
+          <img src="${book.coverImage || 'https://via.placeholder.com/100x140?text=No+Image'}" alt="Book Cover" class="book-img">
+          <h3>${book.title}</h3>
+          <p><strong>Status:</strong> ${book.availability}</p>
+        </div>
+      `).join("");
+    }
+
+    // ✅ Update stats
+    function updateStats() {
+      const totalBooks = books.length;
+      const availableBooks = books.filter(b => b.availability === "Available for borrowing").length;
+      const lentBooks = totalBooks - availableBooks;
+
+      totalBooksEl.textContent = totalBooks;
+      availableBooksEl.textContent = availableBooks;
+      lentBooksEl.textContent = lentBooks;
+    }
+
+    // ✅ Initialize render
+    renderBooks();
+    updateStats();
+
+    // ✅ Filter buttons
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        // Remove active from all
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        // Add active to clicked one
+        btn.classList.add("active");
+
+        const filter = btn.dataset.filter;
+        renderBooks(filter);
+      });
+    });
+
+    // ✅ Search input
+    document.getElementById("searchInput").addEventListener("input", e => {
+      const activeFilter = document.querySelector(".filter-btn.active").dataset.filter;
+      renderBooks(activeFilter, e.target.value);
+    });
+
+    // ✅ Logout
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      localStorage.removeItem("loggedIn");
+      window.location.href = "login.html";
+    });
+  </script>
+</body>
+</html>

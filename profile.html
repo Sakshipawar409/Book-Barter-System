@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile - Book Barter</title>
+  <link rel="stylesheet" href="profile.css">
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <img src="logo image.jpg" alt="Book Barter Logo" class="logo-img" style="width:40px; vertical-align:middle;">
+    <span style="margin-left:8px;">Book Barter</span>
+    <nav>
+      <ul>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="mybook.html">My Books</a></li>
+        <li><a href="transactions.html">Records</a></li>
+        <li><a href="message.html">Chat</a></li>
+        <li><a href="profile.html" class="active">Profile</a></li>
+        <li id="logoutBtn">Logout</li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="container">
+    <header class="header">
+      <h1 style="font-size: 2em;">My Profile...</h1>
+      <p>Manage your account</p>
+    </header>
+
+    <section class="profile-grid">
+      <!-- Profile Info -->
+      <div class="profile-card">
+        <h2>Profile Information</h2>
+        <div class="profile-info">
+          <div style="position: relative; display: inline-block;">
+            <img src="default-avatar.png" alt="User Avatar" class="avatar" id="profileAvatar" style="cursor:pointer;">
+            <button id="deleteAvatarBtn" style="display:none; position:absolute; bottom:-10px; left:50%; transform:translateX(-50%); background:#dc3545; color:white; border:none; padding:4px 8px; border-radius:5px; font-size:12px; cursor:pointer;">
+              Delete
+            </button>
+          </div>
+          <div>
+            <h3 id="profileName">Sakshi Pawar</h3>
+            <p id="profileEmail">sakshipawar1242004@gmail.com</p>
+            <p class="bio" id="profileBio">This is my description...</p>
+            <p class="rating">⭐ <strong>--</strong> rating</p>
+          </div>
+        </div>
+        <button class="edit-btn" id="editBtn">Edit</button>
+
+        <!-- Hidden Edit Form -->
+        <div id="editForm" style="display:none; margin-top:15px;">
+          <form>
+            <label>Change Avatar</label>
+            <input type="file" id="avatarInput" accept="image/*">
+
+            <label>Full Name</label>
+            <input type="text" id="editName">
+
+            <label>Email (cannot change)</label>
+            <input type="email" id="editEmail" disabled>
+
+            <label>Description</label>
+            <textarea id="editBio" rows="3"></textarea>
+
+            <button type="button" id="saveBtn">Save Changes</button>
+            <button type="button" id="cancelBtn" style="background:#ccc; margin-left:10px;">Cancel</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+// ✅ Get logged-in user from localStorage
+const loggedInUser = JSON.parse(localStorage.getItem("loggedInUser"));
+
+// ✅ Redirect if not logged in
+if (!loggedInUser) {
+  alert("Please log in first!");
+  window.location.href = "login.html";
+}
+
+// ✅ Use saved profile data if exists (like avatar, bio), else fallback to logged user
+let userData = JSON.parse(localStorage.getItem("userData")) || loggedInUser;
+
+// ✅ Select elements
+const profileName = document.getElementById("profileName");
+const profileEmail = document.getElementById("profileEmail");
+const profileBio = document.getElementById("profileBio");
+const profileAvatar = document.getElementById("profileAvatar");
+const deleteAvatarBtn = document.getElementById("deleteAvatarBtn");
+
+// ✅ Show profile data
+profileName.textContent = userData.fullname || "User";
+profileEmail.textContent = userData.email || "No email found";
+profileBio.textContent = userData.bio || "This is my description...";
+profileAvatar.src = userData.avatar || "default-avatar.png";
+
+// ✅ Avatar click → toggle delete button
+profileAvatar.addEventListener("click", () => {
+  deleteAvatarBtn.style.display = deleteAvatarBtn.style.display === "none" ? "block" : "none";
+});
+
+// ✅ Delete avatar
+deleteAvatarBtn.addEventListener("click", () => {
+  userData.avatar = "default-avatar.png";
+  profileAvatar.src = "default-avatar.png";
+  localStorage.setItem("userData", JSON.stringify(userData));
+  deleteAvatarBtn.style.display = "none";
+  alert("Profile photo deleted!");
+});
+
+// ✅ Edit section
+const editBtn = document.getElementById("editBtn");
+const editForm = document.getElementById("editForm");
+const editName = document.getElementById("editName");
+const editEmail = document.getElementById("editEmail");
+const editBio = document.getElementById("editBio");
+const avatarInput = document.getElementById("avatarInput");
+
+editBtn.addEventListener("click", () => {
+  editForm.style.display = "block";
+  editName.value = userData.fullname || "";
+  editEmail.value = userData.email || "";
+  editBio.value = userData.bio || "";
+});
+
+document.getElementById("cancelBtn").addEventListener("click", () => {
+  editForm.style.display = "none";
+});
+
+document.getElementById("saveBtn").addEventListener("click", () => {
+  userData.fullname = editName.value.trim();
+  userData.bio = editBio.value.trim();
+
+  // ✅ Handle avatar upload
+  if (avatarInput.files[0]) {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      userData.avatar = e.target.result;
+      profileAvatar.src = e.target.result;
+      localStorage.setItem("userData", JSON.stringify(userData));
+    };
+    reader.readAsDataURL(avatarInput.files[0]);
+  } else {
+    localStorage.setItem("userData", JSON.stringify(userData));
+  }
+
+  // ✅ Update UI
+  profileName.textContent = userData.fullname;
+  profileBio.textContent = userData.bio;
+
+  // ✅ Keep loggedInUser updated too
+  localStorage.setItem("loggedInUser", JSON.stringify(userData));
+
+  alert("Profile updated successfully!");
+  editForm.style.display = "none";
+});
+
+// ✅ Logout
+document.getElementById("logoutBtn").addEventListener("click", () => {
+  localStorage.removeItem("loggedInUser");
+  localStorage.removeItem("userData");
+  window.location.href = "login.html";
+});
+</script>

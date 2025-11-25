@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Book Barter</title>
+  <link rel="stylesheet" href="login.css">
+</head>
+<body>
+  <div class="auth-container">
+    <div class="auth-box">
+      <h1>Welcome Back</h1>
+      <p class="subtitle">Sign in to continue </p>
+
+      <form id="loginForm">
+        <label>Email address</label>
+        <input type="email" id="loginEmail" placeholder="Enter your email" required>
+
+        <label>Password</label>
+        <input type="password" id="loginPassword" placeholder="Enter your password" required>
+
+        <button type="submit" class="btn">Sign In</button>
+      </form>
+
+      <p class="small">
+        Don't have an account? <a href="register.html">Create one here</a>
+      </p>
+      <p class="small"><a href="index.html">← Back to home</a></p>
+    </div>
+  </div>
+
+  <script>
+   document.addEventListener("DOMContentLoaded", function () {
+  const loginForm = document.getElementById("loginForm");
+  const emailInput = document.getElementById("loginEmail");
+  const passwordInput = document.getElementById("loginPassword");
+
+  // ✅ Prefill email from last logged-in user
+  const lastUser = JSON.parse(localStorage.getItem("loggedInUser"));
+  if (lastUser && lastUser.email) {
+    emailInput.value = lastUser.email;
+  }
+
+  loginForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const email = emailInput.value.trim();
+    const password = passwordInput.value;
+
+    // Get all saved users
+    const users = JSON.parse(localStorage.getItem("users")) || [];
+
+    // Check if user exists
+    const matchedUser = users.find(
+      (user) => user.email === email && user.password === password
+    );
+
+    if (matchedUser) {
+      localStorage.setItem("loggedInUser", JSON.stringify(matchedUser));
+      localStorage.setItem("loggedIn", "true");
+      window.location.href = "dashboard.html";
+    } else {
+      alert("Invalid email or password!");
+    }
+  });
+});
+
+
+
+  </script>
+</body>
+</html>

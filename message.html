@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Messages - BookExchange</title>
+  <link rel="stylesheet" href="message.css">
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <img src="logo image.jpg" alt="Book Barter Logo" class="logo-img" style="width:40px; vertical-align:middle;">
+    <span style="margin-left:8px;">Book Barter</span>
+    <nav>
+      <ul>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="mybook.html">My Books</a></li>
+        <li><a href="transactions.html">Records</a></li>
+        <li><a href="message.html" class="active">Chat</a></li>
+        <li><a href="profile.html">Profile</a></li>
+        <li id="logoutBtn">Logout</li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- ✅ Chat Wrapper (contains both user list + chat area) -->
+  <div class="chat-wrapper">
+    
+    <!-- Left Sidebar (User List) -->
+    <div class="n-sidebar">
+      <div class="search-box">
+        <input type="text" id="searchUser" placeholder="🔍 Search user..." onkeyup="filterUsers()">
+      </div>
+      <div class="user-list" id="userList"></div>
+    </div>
+
+    <!-- Chat Area -->
+    <div class="chat-area">
+      <div class="chat-header" id="chatUser">Select a user</div>
+      <div class="messages-box" id="messages"></div>
+
+      <div class="input-bar">
+        <button class="emoji-btn" onclick="toggleEmojiPanel()" >😊</button>
+        <input id="msgText" type="text" placeholder="Type message...">
+        <button onclick="sendMessage()">Send</button>
+      </div>
+
+      <div id="emojiPanel" class="emoji-panel"></div>
+    </div>
+  </div>
+
+  <!-- ✅ JavaScript -->
+  <script>
+    const logoutBtn = document.getElementById("logoutBtn");
+    logoutBtn.addEventListener("click", () => {
+      localStorage.removeItem("loggedIn");
+      window.location.href = "login.html";
+    });
+
+    window.onload = function () {
+      let users = ["John", "Sneha", "Rahul", "Priya", "Aman", "Riya"];
+      let chats = JSON.parse(localStorage.getItem("chatDB")) || {};
+      let activeUser = "";
+
+      const msgInput = document.getElementById("msgText");
+      const emojiPanel = document.getElementById("emojiPanel");
+
+      // Load users
+      function loadUsers() {
+        let html = "";
+        users.forEach(u => {
+          html += `
+            <div class="user-item" onclick="openChat('${u}')">
+              <img src="https://i.pravatar.cc/45?u=${u}" alt="${u}">
+              <span class='user-name'>${u}</span>
+            </div>`;
+        });
+        document.getElementById("userList").innerHTML = html;
+      }
+      loadUsers();
+
+      // 🔍 Search Function
+      window.filterUsers = function () {
+        const search = document.getElementById("searchUser").value.toLowerCase();
+        document.querySelectorAll(".user-item").forEach(item => {
+          const name = item.querySelector(".user-name").textContent.toLowerCase();
+          item.style.display = name.includes(search) ? "flex" : "none";
+        });
+      };
+
+      // Open chat
+      window.openChat = function(name) {
+        activeUser = name;
+        document.getElementById("chatUser").textContent = name;
+        if (!chats[name]) chats[name] = [];
+        loadMessages();
+      };
+
+      // Load messages
+      function loadMessages() {
+        let box = document.getElementById("messages");
+        box.innerHTML = "";
+        chats[activeUser].forEach((m, i) => {
+          box.innerHTML += `
+            <div class="msg ${m.me ? 'me' : 'other'}">
+              ${m.text}
+              <div class="msg-options" onclick="deleteMessage(${i})">Delete</div>
+            </div>`;
+        });
+        box.scrollTop = box.scrollHeight;
+      }
+
+      // Send message
+      window.sendMessage = function () {
+        let text = msgInput.value.trim();
+
+        if (!activeUser) {
+          alert("Please select a user to chat with.");
+          return;
+        }
+
+        if (!text) return;
+
+        chats[activeUser].push({ text, me: true });
+        localStorage.setItem("chatDB", JSON.stringify(chats));
+
+        msgInput.value = "";
+        loadMessages();
+      };
+
+      // Delete message
+      window.deleteMessage = function(i) {
+        chats[activeUser].splice(i, 1);
+        localStorage.setItem("chatDB", JSON.stringify(chats));
+        loadMessages();
+      };
+
+      // Emoji panel setup
+      const emojis = ["😀","😁","😂","🤣","😅","😊","😍","😘","😎","🤩","🥹","😢","😡","👍","👎","🙏","👏","🤝","🔥","❤️","💖","✨","🎉","✅","❌"];
+      emojiPanel.innerHTML = emojis.map(e => `<span onclick="addEmoji('${e}')">${e}</span>`).join("");
+
+      window.toggleEmojiPanel = function() {
+        emojiPanel.style.display = emojiPanel.style.display === "block" ? "none" : "block";
+      };
+
+      window.addEmoji = function(e) {
+        msgInput.value += e;
+      };
+
+      // Press Enter to Send
+      msgInput.addEventListener("keypress", function(e){
+        if (e.key === "Enter") sendMessage();
+      });
+    };
+  </script>
+</body>
+</html>

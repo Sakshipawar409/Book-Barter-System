@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add New Book - Book Barter</title>
+  <link rel="stylesheet" href="add-book.css">
+</head>
+<body>
+  <div class="container">
+    <a href="mybook.html" class="back-link">← Back to My Books</a>
+    <h1>Add New Book</h1>
+    <p class="subtitle">Share your book with the community</p>
+
+    <div class="form-container">
+      <!-- Book Cover Upload -->
+      <div class="form-box">
+        <h2>Book Cover</h2>
+        <div class="upload-box" id="uploadBox">
+          <input type="file" id="bookCover" accept="image/*">
+          <p>Upload book cover</p>
+          <small>JPG, PNG up to 5MB</small>
+          <img id="preview" class="preview" src="" alt="">
+        </div>
+      </div>
+
+      <!-- Book Details -->
+      <div class="form-box">
+        <h2>Book Details</h2>
+        <form id="addBookForm">
+          <label>Book Title *</label>
+          <input type="text" id="title" required placeholder="Enter the book title">
+
+          <label>Author *</label>
+          <input type="text" id="author" required placeholder="Enter author name">
+
+          <label>Genre *</label>
+          <select id="genre" required>
+            <option value="">Select a genre</option>
+            <option>Academic</option>
+            <option>Fantasy</option>
+            <option>Mystery</option>
+            <option>Horror</option>
+            <option>Romance</option>
+            <option>Science Fiction</option>
+            <option>Biography</option>
+          </select>
+
+          <label>Book Condition *</label>
+          <select id="condition" required>
+            <option value="">Select condition</option>
+            <option>New</option>
+            <option>Like New</option>
+            <option>Used</option>
+            <option>Old</option>
+          </select>
+
+          <h2 class="section-heading">Additional Information</h2>
+
+          <label>Description</label>
+          <textarea id="description" rows="4" placeholder="Tell others about this book..."></textarea>
+
+          <label>Availability</label>
+          <select id="availability">
+            <option>Available for borrowing</option>
+            <option>Not available</option>
+          </select>
+
+          <div class="form-actions">
+            <button type="button" class="cancel-btn" onclick="window.location.href='mybook.html'">Cancel</button>
+            <button type="submit" class="btn">Add Book to My Collection</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const bookCover = document.getElementById("bookCover");
+    const preview = document.getElementById("preview");
+
+    // ✅ Preview uploaded book cover
+    bookCover.addEventListener("change", function () {
+      const file = this.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          preview.style.display = "block";
+          preview.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    // ✅ Handle form submission
+    document.getElementById("addBookForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const title = document.getElementById("title").value.trim();
+      const author = document.getElementById("author").value.trim();
+      const genre = document.getElementById("genre").value;
+      const condition = document.getElementById("condition").value;
+      const description = document.getElementById("description").value.trim();
+      const availability = document.getElementById("availability").value;
+      const coverImage = preview.src || "";
+
+      if (!title || !author || !genre || !condition) {
+        alert("Please fill all required fields!");
+        return;
+      }
+
+      const newBook = {
+        id: Date.now(),
+        title,
+        author,
+        genre,
+        condition,
+        description,
+        availability,
+        coverImage
+      };
+
+      // ✅ Save to localStorage
+      const books = JSON.parse(localStorage.getItem("myBooks")) || [];
+      books.push(newBook);
+      localStorage.setItem("myBooks", JSON.stringify(books));
+
+      alert("✅ Book added successfully!");
+      window.location.href = "mybook.html";
+    });
+  </script>
+</body>
+</html>

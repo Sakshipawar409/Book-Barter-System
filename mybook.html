@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Books - Book Barter</title>
+  <link rel="stylesheet" href="mybook.css">
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <img src="logo image.jpg" alt="Book Barter Logo" class="logo-img" style="width:40px; vertical-align:middle;">
+    <span style="margin-left:8px;">Book Barter</span>
+    <nav>
+      <ul>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="mybook.html" class="active">My Books</a></li>
+        <li><a href="transactions.html">Records</a></li>
+        <li><a href="message.html">Chat</a></li>
+        <li><a href="profile.html">Profile</a></li>
+        <li id="logoutBtn">Logout</li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="container">
+    <header class="header">
+      <div>
+        <h1>My Books...</h1>
+        <p>Manage your personal book collection</p>
+      </div>
+      <a href="add-book.html" class="add-btn" style="text-decoration: none;">+ Add New Book</a>
+    </header>
+
+    <section id="bookList" class="book-grid">
+      <!-- Books will appear here -->
+    </section>
+  </main>
+
+  <script>
+    // ✅ Logout functionality
+    const logoutBtn = document.getElementById("logoutBtn");
+    logoutBtn.addEventListener("click", () => {
+      localStorage.removeItem("loggedIn");
+      window.location.href = "login.html";
+    });
+
+    // ✅ Load saved books
+    const bookList = document.getElementById("bookList");
+    const books = JSON.parse(localStorage.getItem("myBooks")) || [];
+
+    function displayBooks() {
+      bookList.innerHTML = "";
+
+      if (books.length === 0) {
+        bookList.innerHTML = "<p style='text-align:center; color:gray;'>No books added yet.</p>";
+        return;
+      }
+
+      books.forEach((book, index) => {
+        const div = document.createElement("div");
+        div.classList.add("book-card");
+        div.innerHTML = `
+          <img src="${book.coverImage || 'default-cover.png'}" alt="${book.title}" class="book-cover">
+          <h3>${book.title}</h3>
+          <p><strong>Author:</strong> ${book.author}</p>
+          <p><strong>Genre:</strong> ${book.genre}</p>
+          <p><strong>Condition:</strong> ${book.condition}</p>
+          <p><strong>Status:</strong> ${book.availability}</p>
+          <button class="delete-btn" data-index="${index}">Delete</button>
+        `;
+        bookList.appendChild(div);
+      });
+
+      // ✅ Delete button
+      document.querySelectorAll(".delete-btn").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          const idx = e.target.getAttribute("data-index");
+          books.splice(idx, 1);
+          localStorage.setItem("myBooks", JSON.stringify(books));
+          displayBooks();
+        });
+      });
+    }
+
+    displayBooks();
+  </script>
+</body>
+</html>

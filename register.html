@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register - Book Barter</title>
+  <link rel="stylesheet" href="login.css">
+</head>
+<body>
+  <div class="auth-container">
+    <div class="auth-box">
+      <h1>Register</h1>
+      <p class="subtitle">Create your account </p>
+
+      <form id="registerForm">
+        <label>Full name</label>
+        <input type="text" id="fullname" placeholder="Enter your full name" required>
+
+        <label>Email address</label>
+        <input type="email" id="email" placeholder="Enter your email" required>
+
+        <label>Password</label>
+        <input type="password" id="password" placeholder="Create a password" required>
+
+        <label>Confirm password</label>
+        <input type="password" id="confirmPassword" placeholder="Confirm your password" required>
+
+        <button type="submit" class="btn">Register</button>
+      </form>
+
+      <p class="small">
+        Already have an account? <a href="login.html">Sign in here</a>
+      </p>
+      <p class="small"><a href="index.html">← Back to home</a></p>
+    </div>
+  </div>
+
+  <script>
+    const registerForm = document.getElementById("registerForm");
+
+   registerForm.addEventListener("submit", function(e){
+  e.preventDefault();
+
+  const fullname = document.getElementById("fullname").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const confirmPassword = document.getElementById("confirmPassword").value;
+
+  if(password !== confirmPassword){
+    alert("Passwords do not match!");
+    return;
+  }
+
+  // Get users or create empty array
+  let users = JSON.parse(localStorage.getItem("users")) || [];
+
+  // Check if email exists
+  if(users.some(user => user.email === email)){
+    alert("Email already registered! Please login.");
+    return;
+  }
+
+  // Create and save new user
+  const newUser = { fullname, email, password };
+  users.push(newUser);
+  localStorage.setItem("users", JSON.stringify(users));
+
+  // Auto-login new user
+  localStorage.setItem("loggedInUser", JSON.stringify(newUser));
+  localStorage.setItem("loggedIn", "true");
+
+  alert("Account created successfully!");
+  window.location.href = "dashboard.html";
+});
+
+
+  </script> 
+</body>
+</html>

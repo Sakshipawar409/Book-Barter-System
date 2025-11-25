@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Book Barter</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <img src="logo image.jpg" alt="Book Barter Logo" class="logo-img" style="width:40px; vertical-align:middle;">
+    <span style="margin-left:8px;">Book Barter</span>
+
+    <nav>
+      <ul>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="mybook.html">My Books</a></li>
+        <li><a href="transactions.html">Records</a></li>
+        <li><a href="message.html">Chat</a></li>
+        <li><a href="profile.html">Profile</a></li>
+        <li id="logoutBtn" class="logout-link">Logout</li>
+      </ul>
+    </nav>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <h2 id="welcomeMessage">Welcome!</h2>
+    </header>
+
+    <div class="filters">
+      <input type="text" placeholder="Search books, authors, or genres...">
+      <div class="filter-tags">
+        <button>All Books</button>
+        <button>Academic</button>
+        <button>Fantasy</button>
+        <button>Mystery</button>
+        <button>Horror</button>
+        <button>Romance</button>
+        <button>Science Fiction</button>
+        <button>Biography</button>
+        <button>History</button>
+        <button>Self-Help</button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // ✅ Redirect if not logged in
+    if (localStorage.getItem("loggedIn") !== "true") {
+      alert("Please login first!");
+      window.location.href = "login.html";
+    }
+
+    // ✅ Get logged-in user info
+    const savedUser = JSON.parse(localStorage.getItem("loggedInUser"));
+    const welcomeMessage = document.getElementById("welcomeMessage");
+
+    if (savedUser && savedUser.fullname) {
+      welcomeMessage.textContent = `Welcome, ${savedUser.fullname}! 👋`;
+    } else {
+      welcomeMessage.textContent = "Welcome, Guest!";
+    }
+
+    // ✅ Logout button functionality
+    const logoutBtn = document.getElementById("logoutBtn");
+    logoutBtn.addEventListener("click", () => {
+      localStorage.removeItem("loggedIn");
+      localStorage.removeItem("loggedInUser");
+      window.location.href = "login.html";
+    });
+  </script>
+</body>
+</html>

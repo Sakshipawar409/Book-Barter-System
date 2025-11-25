@@ -1,0 +1,293 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  display: flex;
+  background: #f9f9f9;
+  color: #333;
+}
+
+/* Sidebar (same as MyBooks) */
+.sidebar {
+  width: 260px;
+  background-color: #1e1e2f; 
+  min-height: 100vh;
+  padding: 20px;
+  color: white;
+}
+
+.sidebar .logo {
+  font-size: 1.5em;
+  font-weight: bold;
+  margin-bottom: 30px;
+}
+
+.logo-img{
+  border-radius: 50%;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+.sidebar ul li {
+  margin: 15px 0;
+}
+
+.sidebar ul li a {
+  color: white;
+  text-decoration: none;
+  display: block;
+  padding: 10px 15px;  /* same spacing */
+  border-radius: 5px;
+  transition: background 0.3s;
+}
+
+.sidebar ul li a.active,
+.sidebar ul li a:hover {
+  background-color: #333; /* same hover/active */
+}
+
+/* .chat-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.chat-header {
+  padding: 15px;
+  color: white;
+  font-weight: bold;
+}
+
+.chat-box {
+  flex: 1;
+  padding: 15px;
+  overflow-y: auto;
+  background:  #f9f9f9;
+}
+
+.message {
+  background: #eee;
+  margin: 5px 0;
+  padding: 8px 12px;
+  border-radius: 6px;
+}
+
+.chat-input {
+  display: flex;
+  padding: 10px;
+  border-top: 1px solid #ccc;
+  background:  #f9f9f9;
+}
+
+.chat-input input {
+  flex: 1;
+  padding: 8px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+.chat-input button {
+  margin-left: 10px;
+  background: #1e1e2f;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+} */
+
+.chat-wrapper {
+  display: flex;
+  height: 100vh;
+  width: 1000px;
+  /* margin-left: 25px; */
+}
+
+/* Left user sidebar */
+.n-sidebar {
+  width: 350px;
+  background: white;
+  border-right: 1px solid #c7c7c7;
+  display: flex;
+  flex-direction: column;
+  color: #000;
+}
+
+/* Search Bar */
+.search-box {
+  padding: 12px 0;
+  background: #f5f6f6;
+  border-bottom: 1px solid #ccc;
+  display: flex;
+  justify-content: center; /* Center search bar */
+  color: #000;
+}
+
+.search-box input {
+  width: 90%;
+  margin-left: 10px;      /* Push a bit from left */
+  padding: 11px 14px;
+  border-radius: 25px;    /* Smooth rounded */
+  border: 1px solid #ccc;
+  font-size: 15px;
+  background: #fff;
+  outline: none;
+}
+
+
+/* User List */
+.user-list { overflow-y: auto; }
+.user-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 15px;
+  cursor: pointer;
+  border-bottom: 1px solid #eee;
+  transition: 0.2s;
+}
+.user-item:hover { background: #f0f2f5; }
+.user-item img {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+}
+.user-name {
+  font-weight: 600;
+  font-size: 15px;
+}
+
+/* Chat Area */
+.chat-area {
+  width: 80%;
+  display: flex;
+  flex-direction: column;
+  background: #f3eee6;
+  color: #000;
+}
+
+/* Chat header */
+.chat-header {
+  padding: 15px;
+  background: #025c56;
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+/* Messages area */
+.messages-box {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+.msg {
+  max-width: 70%;
+  padding: 10px;
+  margin: 6px 0;
+  border-radius: 10px;
+  font-size: 13px;
+  position: relative;
+}
+.me {
+  align-self: flex-end;
+  background: #d9fdd3;
+}
+.other {
+  align-self: flex-start;
+  background: #fff;
+}
+
+/* Delete Button */
+.msg-options {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  background: #343434;
+  color: white;
+  font-size: 11px;
+  padding: 4px 6px;
+  border-radius: 4px;
+  display: none;
+  cursor: pointer;
+}
+.msg:hover .msg-options { display: block; }
+
+/* Input Bar */
+.input-bar {
+  padding: 12px;
+  background: white;
+  display: flex;
+  gap: 10px;
+  border-top: 1px solid #ccc;
+}
+.input-bar input {
+  flex: 1;
+  padding: 12px;
+  border-radius: 30px;
+  border: 1px solid #ccc;
+}
+.input-bar button {
+  padding: 12px 18px;
+  background: #25d366;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: 15px;
+}
+.emoji-btn {
+  background: #36c977;
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+  color: white;
+}
+
+/* Emoji panel */
+.emoji-panel{
+  background: white;
+  position: absolute;
+  bottom: 70px;
+  width: 240px;
+  padding: 10px;
+  display: none;
+  flex-wrap: wrap;
+  border-radius: 10px;
+  box-shadow: 0px 2px 8px rgba(0,0,0,0.25);
+}
+.emoji-panel span{
+  cursor: pointer;
+  padding: 5px;
+  font-size: 20px;
+}
+
+/* Fix extra space / horizontal scroll issue */
+html, body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+.chat-wrapper {
+  flex: 1;
+  overflow: hidden;
+  width: auto; /* remove fixed width causing right gap */
+}
+
